@@ -1,0 +1,28 @@
+# Optional static hosting example. Set the domain and dist path for your server.
+# Terminate HTTPS at your trusted ingress or add your own TLS server configuration.
+server {
+    listen 8081;
+    server_name localhost;
+    root /srv/network/frontend/dist;
+    index index.html;
+    client_max_body_size 50m;
+    add_header X-Content-Type-Options nosniff always;
+    add_header Referrer-Policy no-referrer always;
+    location /api/ {
+        proxy_pass http://127.0.0.1:8080;
+        proxy_http_version 1.1;
+        proxy_set_header Host $http_host;
+        proxy_set_header X-Correlation-ID $http_x_correlation_id;
+        proxy_connect_timeout 5s;
+        proxy_read_timeout 65s;
+        proxy_send_timeout 65s;
+    }
+    location /assets/ {
+        try_files $uri =404;
+        add_header Cache-Control "public, max-age=31536000, immutable";
+    }
+    location / {
+        try_files $uri $uri/ /index.html;
+        add_header Cache-Control "no-cache";
+    }
+}
