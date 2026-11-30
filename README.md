@@ -54,7 +54,7 @@ Attachments accept the backend's PDF/PNG/JPEG/DOC/DOCX formats, up to 20 files a
 
 ## Release status
 
-Stages 1–7 are implemented. Stage 8 has automated and local real-backend verification; production deployment and external SMTP delivery remain unverified. No production deployment target has been configured. The implementation follows the available API; additional conveniences such as saved beneficiary lists, a payout-code reveal interface and super-administrator instant expense overrides are not included in these requested workflows. See [the verified API contract](docs/api-contract.md).
+Stages 1–7 are implemented. Stage 8 has automated and local real-backend verification; production deployment and external SMTP delivery remain unverified. [The production pipeline](deploy/pipeline/README.md) targets https://54.36.182.209 with verified builds, SSH deployment, HTTPS checks and application-only rollback. Activation still requires protected GitHub secrets and the one-time production-data migration. The implementation follows the available API; additional conveniences such as saved beneficiary lists, a payout-code reveal interface and super-administrator instant expense overrides are not included in these requested workflows. See [the verified API contract](docs/api-contract.md).
 
 ## Checks
 
@@ -69,6 +69,5 @@ npm run format:check
 Tests cover session storage/restoration, concurrent refresh, failure/reuse responses, 403 behavior, logout races, permission refresh, safe return paths, validation, recovery confirmation and duplicate submission prevention. Browser checks against a disposable MySQL/Spring backend cover real role-specific login, reload restoration, logout, dashboard states, mobile navigation and themes. See [verification notes](docs/verification.md).
 
 `npm run build` writes `dist/`. Host it behind HTTPS with SPA fallback to `index.html`, and proxy `/api/v1` to the backend (or provide the API URL at build time). `vite preview` is only a local build preview. Configure production CORS explicitly; keep Swagger and Actuator behind the backend's existing policies. Inline theme initialization requires a CSP hash/nonce if a strict CSP is enabled by your host.
-
 
 For static hosting without containers, [deploy/nginx.conf.example](deploy/nginx.conf.example) shows SPA fallback, `/api` proxying, upload limits and timeouts. Set its `root`, `server_name`, port and API address for your host; configure the backend CORS allowlist for that exact frontend origin. Validate with `nginx -t` on the target host before enabling it. The example is not installed or running on this Mac.

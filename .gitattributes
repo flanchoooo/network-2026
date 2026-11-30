@@ -1,0 +1,5 @@
+.github/workflows/*.yml text eol=lf
+deploy/pipeline/*.py text eol=lf
+deploy/pipeline/tests/*.py text eol=lf
+deploy/pipeline/known_hosts text eol=lf
+deploy/migration/*.sh text eol=lf
